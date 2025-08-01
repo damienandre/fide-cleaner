@@ -464,15 +464,16 @@ def reassign_starting_ranks(
 def delete_removed_player_pairings(
     player_to_remove_starting_rank: int, tournament: Tournament
 ):
+    logger.info(f"{player_to_remove_starting_rank=}")
     for _, player in tournament.players.items():
         for round in player.rounds:
             if round.opponent_starting_rank == player_to_remove_starting_rank:
-                logger.info(f"{round.result=} {player.points=}")
+                logger.info(f"{player.starting_rank=} {round.result=} {player.points=}")
                 match round.result:
                     case "1" | "+":
                         player.points -= 1
                     case "=":
-                        player.points -= 0, 5
+                        player.points -= 0.5
                 logger.info(f"{player.points=}")
                 round.opponent_starting_rank = 0
                 round.color = "-"
@@ -509,7 +510,7 @@ def write_round_dates(file, round_dates: list):
         "132                                                                                      "
     )
     for round_date in round_dates:
-        file.write(f"  {round_date.strftime("%y/%m/%d")}")
+        file.write(f"  {round_date.strftime('%y/%m/%d')}")
     file.write("  \r\n")
 
 
@@ -528,7 +529,7 @@ def write_player(file, player: Player, players: dict):
     file.write(f"{player.rating:>4} ")
     file.write(f"{player.federation:<3} ")
     file.write(f"{player.fide_number:>11} ")
-    file.write(f"{player.birth_date.strftime("%Y/%m/%d")} ")
+    file.write(f"{player.birth_date.strftime('%Y/%m/%d')} ")
     file.write(f"{player.points:>4.1f} ")
     file.write(f"{player.new_rank:>4}  ")
     write_player_rounds(file, player.rounds, players)
