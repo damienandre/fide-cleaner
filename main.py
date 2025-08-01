@@ -200,24 +200,48 @@ def parse_line(line: str, tournament: Tournament):
 
 
 def parse_tournament_name(line: str, tournament: Tournament):
+    """Parses the tournament name from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the tournament name.
+        tournament (Tournament): The Tournament object to update.
+    """
     tournament_name = line.rstrip()
     logger.debug(f"{tournament_name=}")
     tournament.tournament_name = tournament_name
 
 
 def parse_city(line: str, tournament: Tournament):
+    """Parses the city from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the city name.
+        tournament (Tournament): The Tournament object to update.
+    """
     city = line.rstrip()
     logger.debug(f"{city=}")
     tournament.city = city
 
 
 def parse_federation(line: str, tournament: Tournament):
+    """Parses the federation from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the federation name.
+        tournament (Tournament): The Tournament object to update.
+    """
     federation = line.rstrip()
     logger.debug(f"{federation=}")
     tournament.federation = federation
 
 
 def parse_start_date(line: str, tournament: Tournament):
+    """Parses the start date from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the start date.
+        tournament (Tournament): The Tournament object to update.
+    """
     date_str = line.rstrip()
     logger.debug(f"{date_str=}")
     start_date = parse_date(date_str)
@@ -225,6 +249,12 @@ def parse_start_date(line: str, tournament: Tournament):
 
 
 def parse_end_date(line: str, tournament: Tournament):
+    """Parses the end date from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the end date.
+        tournament (Tournament): The Tournament object to update.
+    """
     date_str = line.rstrip()
     logger.debug(f"{date_str=}")
     end_date = parse_date(date_str)
@@ -232,6 +262,14 @@ def parse_end_date(line: str, tournament: Tournament):
 
 
 def parse_date(string: str) -> date:
+    """Parses a date string in 'YYYY/MM/DD' format and returns a date object.
+
+    Args:
+        string (str): The date string to parse.
+
+    Returns:
+        date: The parsed date object.
+    """
     logger.debug(f"{string=}")
     year = int(string[0:4])
     month = int(string[5:7])
@@ -243,36 +281,72 @@ def parse_date(string: str) -> date:
 
 
 def parse_number_players(line: str, tournament: Tournament):
+    """Parses the number of players from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the number of players.
+        tournament (Tournament): The Tournament object to update.
+    """
     number_players = int(line.rstrip())
     logger.debug(f"{number_players=}")
     tournament.number_players = number_players
 
 
 def parse_number_rated_players(line: str, tournament: Tournament):
+    """Parses the number of rated players from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the number of rated players.
+        tournament (Tournament): The Tournament object to update.
+    """
     number_rated_players = int(line.rstrip())
     logger.debug(f"{number_rated_players=}")
     tournament.number_rated_players = number_rated_players
 
 
 def parse_number_teams(line: str, tournament: Tournament):
+    """Parses the number of teams from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the number of teams.
+        tournament (Tournament): The Tournament object to update.
+    """
     number_teams = int(line.rstrip())
     logger.debug(f"{number_teams=}")
     tournament.number_teams = number_teams
 
 
 def parse_tournament_type(line: str, tournament: Tournament):
+    """Parses the tournament type from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the tournament type.
+        tournament (Tournament): The Tournament object to update.
+    """
     tournament_type = line.rstrip()
     logger.debug(f"{tournament_type=}")
     tournament.type_tournament = tournament_type
 
 
 def parse_chief_arbiter(line: str, tournament: Tournament):
+    """Parses the chief arbiter's name from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the chief arbiter's name.
+        tournament (Tournament): The Tournament object to update.
+    """
     chief_arbiter = line.rstrip()
     logger.debug(f"{chief_arbiter=}")
     tournament.chief_arbiter = chief_arbiter
 
 
 def parse_deputy_arbiter(line: str, tournament: Tournament):
+    """Parses a deputy arbiter's name from a line and adds it to the Tournament object.
+
+    Args:
+        line (str): The line containing the deputy arbiter's name.
+        tournament (Tournament): The Tournament object to update.
+    """
     deputy_arbiter = line.rstrip()
     logger.debug(f"{deputy_arbiter=}")
     if tournament.deputy_arbiters is None:
@@ -282,6 +356,12 @@ def parse_deputy_arbiter(line: str, tournament: Tournament):
 
 
 def parse_tempo(line: str, tournament: Tournament):
+    """Parses the tempo (time control) from a line and updates the Tournament object.
+
+    Args:
+        line (str): The line containing the tempo.
+        tournament (Tournament): The Tournament object to update.
+    """
     tempo = line.rstrip()
     logger.debug(f"{tempo=}")
     tournament.tempo = tempo
