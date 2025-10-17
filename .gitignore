@@ -1,18 +1,73 @@
-data/B_FIDE_396963_Championnat de Blitz de Namur 2024_20241220 copie.txt
-data/B_FIDE_396963_Championnat de Blitz de Namur 2024_20241220.txt
-data/B_FIDE_396963_Championnat de Blitz de Namur 2024_20241220.txt_CLEANED.txt
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
 .DS_Store
-data/R_FIDE_382538_Rapide dHiver de Namur 2025_20250117.txt
-data/R_FIDE_382538_Rapide dHiver de Namur 2025_20250117.txt_CLEANED.txt
-data/R_FIDE_382538_Rapide dHiverde Namur 2025_20250117.txt
-data/R_FIDE_382538_Rapide dHiverde Namur 2025_20250117.txt_CLEANED.txt
-data/R_FIDE_382539_Rapide dHiver de Namur 2025_20250221.txt
-data/R_FIDE_382539_Rapide dHiver de Namur 2025_20250221.txt_CLEANED.txt
-data/R_FIDE_382540_Rapide dHiver de Namur 2025_20250321.txt
-data/R_FIDE_382540_Rapide dHiver de Namur 2025_20250321.txt_CLEANED.txt
-data/R_FIDE_382541_Rapide de Printemps_20250418.txt
-data/R_FIDE_382541_Rapide de Printemps_20250418.txt_CLEANED.txt
-data/R_FIDE_382542_Rapide de Printemps_20250516.txt
-data/R_FIDE_382542_Rapide de Printemps_20250516.txt_CLEANED.txt
-data/R_FIDE_382543_Rapide de Printemps_20250620.txt
-data/R_FIDE_382543_Rapide de Printemps_20250620.txt_CLEANED.txt
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Linting
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Project specific - data files
+data/*
+!data/.gitkeep
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
