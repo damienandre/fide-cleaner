@@ -39,7 +39,7 @@ Repository = "https://github.com/damienandre/fide-cleaner.git"
 Issues = "https://github.com/damienandre/fide-cleaner/issues"
 
 [project.scripts]
-fide-cleaner = "main:main"
+fide-cleaner = "fide_cleaner.cli:main"
 
 [tool.ruff]
 line-length = 88
