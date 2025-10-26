@@ -241,7 +241,7 @@ If you encounter any issues or have questions:
 
 ## Version History
 
-- **0.1.0** (2024) - Initial release
+- **0.1.0** (2025) - Initial release
   - Basic player removal functionality
   - Automatic rank recalculation
   - Pairing adjustments

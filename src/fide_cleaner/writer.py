@@ -2,7 +2,7 @@
 Writer functions for FIDE tournament files.
 """
 
-from .models import Tournament, Player, Round
+from .models import Player, Round, Tournament
 
 
 def write_cleaned_file(filename: str, tournament: Tournament):
@@ -23,6 +23,12 @@ def write_cleaned_file(filename: str, tournament: Tournament):
         file.write(f"082 {tournament.number_teams}\r\n")
         file.write(f"092 {tournament.type_tournament}\r\n")
         file.write(f"102 {tournament.chief_arbiter}\r\n")
+        if (
+            tournament.deputy_arbiters is not None
+            and len(tournament.deputy_arbiters) > 0
+        ):
+            for idx, deputy_arbiter in enumerate(tournament.deputy_arbiters):
+                file.write(f"112 {deputy_arbiter}\r\n")
         # 112 deputy arbiters, still to implement
         file.write(f"122 {tournament.tempo}\r\n")
         write_round_dates(file, tournament.round_dates)
