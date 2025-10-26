@@ -5,12 +5,8 @@ Unit tests for core module.
 import unittest
 from datetime import date
 
-from fide_cleaner.models import Tournament, Player, Round
-from fide_cleaner.core import (
-    remove_player,
-    reassign_ranks,
-    reassign_starting_ranks,
-)
+from fide_cleaner.core import reassign_ranks, reassign_starting_ranks, remove_player
+from fide_cleaner.models import Player, Round, Tournament
 
 
 class TestPlayerRemoval(unittest.TestCase):

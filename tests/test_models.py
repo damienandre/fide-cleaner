@@ -5,7 +5,7 @@ Unit tests for models module.
 import unittest
 from datetime import date
 
-from fide_cleaner.models import Tournament, Player, Round
+from fide_cleaner.models import Player, Round, Tournament
 
 
 class TestModels(unittest.TestCase):
